@@ -8,7 +8,6 @@ import {
   createMerkleDistributorProgram,
   deriveClaimStatus,
   getOrCreateATAInstruction,
-  MERKLE_DISTRIBUTOR_PROGRAM_ID,
 } from './utils';
 
 export interface UserResponse {
@@ -29,7 +28,7 @@ export class MerkleDistributor {
       claimProofEndpoint: string;
     },
   ) {
-    this.mdProgram = createMerkleDistributorProgram(this.provider, MERKLE_DISTRIBUTOR_PROGRAM_ID);
+    this.mdProgram = createMerkleDistributorProgram(this.provider);
     this.mint = options.targetToken;
     this.claimProofEndpoint = options.claimProofEndpoint;
   }
